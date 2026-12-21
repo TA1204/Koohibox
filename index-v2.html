@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه مدیریت باشگاه — مدیر، مربی، شاگرد</title>
+  <style>
+    :root {
+      --bg: #090b0c;
+      --surface: #121618;
+      --surface-2: #181e21;
+      --border: #252d32;
+      --text: #f2f5f7;
+      --muted: #98a4ad;
+      --accent: #a3e635;
+      --accent-dark: #090b0c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .jalali-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    ul.feature-list {
+      margin: 0;
+      padding-right: 20px;
+    }
+
+    ul.feature-list li {
+      margin-bottom: 8px;
+    }
+
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .sub-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .sub-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.14);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>سامانه مدیریت باشگاه (نمای سه‌سطحی)</h1>
+        <p>پیش‌نمایش ساختار پنل مدیر کل، پنل مربی و پنل شاگرد</p>
+      </div>
+      <div class="jalali-box" id="jalaliDate">تقویم شمسی: در حال محاسبه...</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchView('admin', this)">پنل مدیر کل</button>
+      <button class="tab-btn" onclick="switchView('coach', this)">پنل مربی</button>
+      <button class="tab-btn" onclick="switchView('athlete', this)">پنل شاگرد</button>
+    </div>
+
+    <!-- نمای مدیر کل -->
+    <section id="admin" class="view active">
+      <div class="cards">
+        <div class="card">
+          <div class="label">درآمد ماهانه</div>
+          <div class="value">محاسبه خودکار</div>
+        </div>
+        <div class="card">
+          <div class="label">قفل اشتراک مربیان</div>
+          <div class="value">فعال / قابل کنترل</div>
+        </div>
+        <div class="card">
+          <div class="label">پشتیبان‌گیری دوره‌ای</div>
+          <div class="value">بکاپ منظم</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>امکانات نمای مدیر کل / باشگاه</h2>
+        <ul class="feature-list">
+          <li>مدیریت مربیان، قفل اشتراک عددی مربیان و پنل مجزا برای هر باشگاه</li>
+          <li>محاسبه و گزارش درآمد ماهانه</li>
+          <li>نظارت بر سانس‌های تفکیک‌شده بانوان و آقایان و لیست شاگردان</li>
+          <li>پشتیبان‌گیری (بکاپ‌گیری) دوره‌ای از اطلاعات</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- نمای مربی -->
+    <section id="coach" class="view">
+      <div class="panel">
+        <h2>امکانات نمای مربی</h2>
+        <ul class="feature-list">
+          <li>ثبت شاگردان جدید و مدیریت اطلاعات آن‌ها</li>
+          <li>مدیریت سانس‌های تفکیک‌شده بانوان و آقایان</li>
+          <li>مشاهده و ثبت وزن، وضعیت بیمه ورزشی و دوران قاعدگی شاگردان</li>
+          <li>گفتگوی مستقیم با شاگردان و کادر توضیحات</li>
+        </ul>
+      </div>
+
+      <div class="row-grid">
+        <div class="sub-box">
+          <span class="tag">سانس آقایان</span>
+          <h3>مدیریت سانس و شاگردان آقا</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">زمان‌بندی سانس، ثبت برنامه، پایش وزن، بیمه و توضیحات.</p>
+        </div>
+        <div class="sub-box">
+          <span class="tag">سانس بانوان</span>
+          <h3>مدیریت سانس و شاگردان خانم</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">زمان‌بندی سانس، ثبت برنامه، پایش وزن، بیمه، دوران قاعدگی و توضیحات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- نمای شاگرد -->
+    <section id="athlete" class="view">
+      <div class="panel">
+        <h2>امکانات نمای شاگرد</h2>
+        <ul class="feature-list">
+          <li>ورود اختصاصی شاگرد به پروفایل شخصی</li>
+          <li>مشاهده برنامه تمرینی و سانس‌های مربوطه</li>
+          <li>مشاهده/ثبت وزن، وضعیت بیمه و تاریخچه ماهانه</li>
+          <li>گفتگوی مستقیم با مربی</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchView(viewId, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderJalaliDate() {
+      try {
+        const formatted = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          weekday: 'long'
+        }).format(new Date());
+        document.getElementById('jalaliDate').textContent = 'تاریخ شمسی: ' + formatted;
+      } catch (e) {
+        document.getElementById('jalaliDate').textContent = 'تقویم شمسی فعال';
+      }
+    }
+
+    renderJalaliDate();
+  </script>
+</body>
+</html>
