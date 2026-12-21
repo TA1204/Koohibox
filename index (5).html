@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه مدیریت باشگاه کراس‌فیت — کوهی باکس</title>
+  <style>
+    :root {
+      --bg: #090b0c;
+      --surface: #121618;
+      --surface-2: #181e21;
+      --border: #252d32;
+      --text: #f2f5f7;
+      --muted: #98a4ad;
+      --accent: #a3e635;
+      --accent-dark: #090b0c;
+      --danger: #f87171;
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .jalali-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent);
+      padding: 9px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    /* Login Box */
+    .login-card {
+      max-width: 440px;
+      margin: 36px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .login-card h2 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .login-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .hint-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .msg-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* App Shell */
+    #appShell {
+      display: none;
+    }
+
+    .session-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card .value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .sub-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.14);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: right;
+    }
+
+    th {
+      color: var(--accent);
+    }
+
+    .chat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .chat-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .chat-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .lock-banner {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warning);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: none;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>سامانه مدیریت باشگاه کراس‌فیت — کوهی باکس</h1>
+        <p>پنل یکپارچه مدیر کل، مربی و شاگرد با تقویم شمسی و اتصال آماده به Worker</p>
+      </div>
+      <div class="header-actions">
+        <div class="jalali-box" id="jalaliDate">تاریخ شمسی: در حال محاسبه...</div>
+        <button class="btn btn-ghost" onclick="toggleWorkerConfig()">تنظیمات Worker</button>
+      </div>
+    </header>
+
+    <!-- تنظیمات اختیاری Cloudflare Worker -->
+    <section class="panel" id="workerConfigPanel" style="display:none;">
+      <h2>اتصال به Cloudflare Worker (اختیاری)</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="workerUrlInput">آدرس Cloudflare Worker (مثال: https://api.example.com)</label>
+          <input id="workerUrlInput" type="url" placeholder="https://your-worker.workers.dev" />
+        </div>
+        <div class="field">
+          <label for="clubNameInput">نام باشگاه / پنل مجزا</label>
+          <input id="clubNameInput" type="text" value="کوهی باکس" />
+        </div>
+      </div>
+      <button class="btn" onclick="saveWorkerConfig()">ذخیره تنظیمات</button>
+      <span id="workerSaveStatus" style="margin-right:10px;font-size:0.85rem;color:var(--accent);"></span>
+    </section>
+
+    <!-- فرم ورود -->
+    <section class="login-card" id="loginView">
+      <h2>ورود به سامانه</h2>
+      <p>نام کاربری (یا کد شاگرد) و رمز عبور خود را وارد کنید.</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="usernameInput">نام کاربری یا کد شاگرد</label>
+          <input id="usernameInput" type="text" required placeholder="مثال: admin یا coach1 یا ath101" />
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">رمز عبور</label>
+          <input id="passwordInput" type="password" required placeholder="رمز عبور" />
+        </div>
+
+        <button class="btn" type="submit" style="width:100%;">ورود به پنل</button>
+        <div class="msg-error" id="loginError"></div>
+      </form>
+
+      <div class="hint-box">
+        <strong>حساب‌های پیش‌فرض نمونه برای تست سریع:</strong><br/>
+        • مدیر کل: <code>admin</code> / <code>1234</code><br/>
+        • مربی: <code>coach1</code> / <code>1234</code><br/>
+        • شاگرد: <code>ath101</code> / <code>1234</code><br/>
+        <span style="display:block;margin-top:6px;">در صورت تنظیم آدرس Worker، درخواست لاگین به <code>/api/login</code> ارسال می‌شود و در صورت عدم پاسخ، از حالت محلی استفاده می‌کند.</span>
+      </div>
+    </section>
+
+    <!-- محیط اصلی پس از ورود -->
+    <main id="appShell">
+      <div class="session-bar">
+        <div>
+          کاربر فعال: <strong id="activeUserLabel">-</strong> |
+          نقش: <span class="tag" id="activeRoleLabel" style="margin:0;">-</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="exportBackup()">بکاپ JSON</button>
+          <button class="btn btn-danger" onclick="logout()">خروج</button>
+        </div>
+      </div>
+
+      <div class="lock-banner" id="coachLockBanner">
+        قفل اشتراک عددی مربی فعال است! شارژ اشتراک مربی تمام شده؛ برای ادامه مدیریت شاگردان و سانس‌ها اشتراک را در پنل مدیر تمدید کنید.
+      </div>
+
+      <div class="tabs" id="roleTabs">
+        <button class="tab-btn" data-role="admin" onclick="switchTab('admin')">پنل مدیر کل</button>
+        <button class="tab-btn" data-role="coach" onclick="switchTab('coach')">پنل مربی</button>
+        <button class="tab-btn" data-role="athlete" onclick="switchTab('athlete')">پنل شاگرد</button>
+      </div>
+
+      <!-- ۱. پنل مدیر کل -->
+      <section class="view" id="view-admin">
+        <div class="cards">
+          <div class="card">
+            <div class="label">درآمد ماهانه کل (تومان)</div>
+            <div class="value" id="adminRevenue">۰</div>
+          </div>
+          <div class="card">
+            <div class="label">تعداد مربیان ثبت‌شده</div>
+            <div class="value" id="adminCoachCount">۰</div>
+          </div>
+          <div class="card">
+            <div class="label">تعداد شاگردان کل</div>
+            <div class="value" id="adminAthleteCount">۰</div>
+          </div>
+          <div class="card">
+            <div class="label">آخرین بکاپ</div>
+            <div class="value" id="lastBackupLabel" style="font-size:1rem;">ثبت نشده</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>مدیریت مربیان و قفل اشتراک عددی</h2>
+          <form onsubmit="addCoach(event)" class="grid-2">
+            <div class="field">
+              <label>نام مربی / باشگاه</label>
+              <input id="coachNameInput" type="text" required placeholder="مثال: مربی سالن کوهی باکس" />
+            </div>
+            <div class="field">
+              <label>اعتبار اشتراک عددی (تعداد روز یا واحد)</label>
+              <input id="coachCreditInput" type="number" min="0" value="30" required />
+            </div>
+            <div class="field">
+              <label>شهریه ماهانه سهم باشگاه (تومان)</label>
+              <input id="coachFeeInput" type="number" min="0" value="5000000" required />
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button class="btn" type="submit" style="width:100%;">ثبت / افزودن مربی</button>
+            </div>
+          </form>
+
+          <table>
+            <thead>
+              <tr>
+                <th>نام مربی / باشگاه</th>
+                <th>اشتراک عددی</th>
+                <th>وضعیت قفل</th>
+                <th>درآمد ماهانه</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="coachesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ۲. پنل مربی -->
+      <section class="view" id="view-coach">
+        <div class="panel">
+          <h2>ثبت و پایش شاگردان (آقایان و بانوان)</h2>
+          <form onsubmit="addAthlete(event)" class="grid-2">
+            <div class="field">
+              <label>نام و نام خانوادگی شاگرد</label>
+              <input id="athNameInput" type="text" required placeholder="نام شاگرد" />
+            </div>
+            <div class="field">
+              <label>سانس تفکیک‌شده</label>
+              <select id="athGenderInput">
+                <option value="آقایان">سانس آقایان</option>
+                <option value="بانوان">سانس بانوان</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>وزن فعلی (کیلوگرم)</label>
+              <input id="athWeightInput" type="number" step="0.1" required placeholder="مثال: 74.5" />
+            </div>
+            <div class="field">
+              <label>وضعیت بیمه ورزشی</label>
+              <select id="athInsuranceInput">
+                <option value="دارد">بیمه معتبر دارد</option>
+                <option value="ندارد">فاقد بیمه / نیازمند تمدید</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>وضعیت دوران قاعدگی (ویژه بانوان / اختیاری)</label>
+              <input id="athCycleInput" type="text" placeholder="مثال: روز ۳ سیکل / نرمال" />
+            </div>
+            <div class="field">
+              <label>کادر توضیحات و برنامه تمرینی</label>
+              <input id="athNoteInput" type="text" placeholder="توضیحات تمرینی یا یادداشت مربی" />
+            </div>
+          </form>
+          <button class="btn" onclick="document.querySelector('#view-coach form').requestSubmit()">ذخیره شاگرد</button>
+
+          <table>
+            <thead>
+              <tr>
+                <th>نام</th>
+                <th>سانس</th>
+                <th>وزن</th>
+                <th>بیمه</th>
+                <th>دوران قاعدگی</th>
+                <th>توضیحات</th>
+              </tr>
+            </thead>
+            <tbody id="athletesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ۳. پنل شاگرد -->
+      <section class="view" id="view-athlete">
+        <div class="panel">
+          <h2>پروفایل اختصاصی شاگرد و برنامه تمرینی</h2>
+          <div class="grid-2">
+            <div class="sub-box">
+              <span class="tag">اطلاعات فردی و سانس</span>
+              <p id="myProfileSummary">در حال بارگذاری...</p>
+              <div class="field">
+                <label>ثبت وزن جدید من (کیلوگرم)</label>
+                <input id="myNewWeightInput" type="number" step="0.1" placeholder="وزن جدید" />
+              </div>
+              <button class="btn" onclick="updateMyWeight()">به‌روزرسانی وزن</button>
+            </div>
+
+            <div class="sub-box">
+              <span class="tag">گفتگوی مستقیم با مربی</span>
+              <div class="chat-box" id="chatMessagesBox"></div>
+              <div style="display:flex;gap:8px;">
+                <input id="chatTextInput" type="text" placeholder="پیام خود را برای مربی بنویسید..." style="flex:1;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px;" />
+                <button class="btn" onclick="sendChatMessage()">ارسال</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "koohibox_gym_state_v1";
+
+    const defaultState = {
+      workerUrl: "",
+      clubName: "کوهی باکس",
+      currentUser: null,
+      lastBackup: "ثبت نشده",
+      coaches: [
+        { id: "coach1", name: "مربی سانس عصر (کوهی باکس)", credit: 25, fee: 6000000 },
+        { id: "coach2", name: "مربی بانوان (کوهی باکس)", credit: 0, fee: 4500000 }
+      ],
+      athletes: [
+        {
+          id: "ath101",
+          name: "پویا رضایی",
+          gender: "آقایان",
+          weight: 76.0,
+          insurance: "دارد",
+          cycle: "-",
+          note: "AMRAP 15 دقیقه + تمرکز روی قدرت بالاتنه"
+        },
+        {
+          id: "ath102",
+          name: "سارا محمدی",
+          gender: "بانوان",
+          weight: 58.5,
+          insurance: "دارد",
+          cycle: "روز ۲ سیکل — کاهش فشار پرش",
+          note: "EMOM 50 دقیقه با شدت متوسط"
+        }
+      ],
+      messages: [
+        { sender: "مربی", time: "امروز", text: "برنامه این هفته در پروفایل شما ثبت شد؛ وضعیت بدنی را گزارش دهید." },
+        { sender: "شاگرد (ath101)", time: "امروز", text: "ممنون مربی، تمرین امروز عالی بود." }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderJalaliDate() {
+      try {
+        const formatted = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          weekday: "long"
+        }).format(new Date());
+        document.getElementById("jalaliDate").textContent = "تاریخ شمسی: " + formatted;
+      } catch (e) {
+        document.getElementById("jalaliDate").textContent = "تقویم شمسی فعال";
+      }
+    }
+
+    function toggleWorkerConfig() {
+      const el = document.getElementById("workerConfigPanel");
+      document.getElementById("workerUrlInput").value = state.workerUrl || "";
+      document.getElementById("clubNameInput").value = state.clubName || "کوهی باکس";
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function saveWorkerConfig() {
+      state.workerUrl = document.getElementById("workerUrlInput").value.trim().replace(/\/+$/, "");
+      state.clubName = document.getElementById("clubNameInput").value.trim() || "کوهی باکس";
+      saveState();
+      document.getElementById("workerSaveStatus").textContent = "ذخیره شد.";
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("usernameInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+      const errorEl = document.getElementById("loginError");
+      errorEl.textContent = "";
+
+      if (state.workerUrl) {
+        try {
+          const res = await fetch(state.workerUrl + "/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.role) {
+              loginSuccess({ username, role: data.role, name: data.name || username });
+              return;
+            }
+          }
+        } catch (err) {
+          // fallback to local auth if worker route is not connected yet
+        }
+      }
+
+      if (password !== "1234") {
+        errorEl.textContent = "رمز عبور نادرست است (رمز پیش‌فرض تست: 1234).";
+        return;
+      }
+
+      if (username === "admin") {
+        loginSuccess({ username: "admin", role: "admin", name: "مدیر کل سامانه" });
+      } else if (username === "coach1" || username === "coach2") {
+        loginSuccess({ username, role: "coach", name: "مربی (" + username + ")" });
+      } else if (username.startsWith("ath")) {
+        loginSuccess({ username, role: "athlete", name: "شاگرد (" + username + ")" });
+      } else {
+        errorEl.textContent = "کاربری یافت نشد. از admin، coach1 یا ath101 استفاده کنید.";
+      }
+    }
+
+    function loginSuccess(user) {
+      state.currentUser = user;
+      saveState();
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appShell").style.display = "block";
+      document.getElementById("activeUserLabel").textContent = user.name;
+      const roleTitles = { admin: "مدیر کل", coach: "مربی", athlete: "شاگرد" };
+      document.getElementById("activeRoleLabel").textContent = roleTitles[user.role] || user.role;
+
+      applyRolePermissions(user.role);
+      renderAll();
+    }
+
+    function applyRolePermissions(role) {
+      const tabButtons = document.querySelectorAll("#roleTabs .tab-btn");
+      tabButtons.forEach(btn => {
+        const btnRole = btn.getAttribute("data-role");
+        if (role === "admin") {
+          btn.style.display = "inline-block";
+        } else {
+          btn.style.display = btnRole === role ? "inline-block" : "none";
+        }
+      });
+
+      switchTab(role);
+    }
+
+    function switchTab(role) {
+      if (!state.currentUser) return;
+      if (state.currentUser.role !== "admin" && state.currentUser.role !== role) {
+        return;
+      }
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll("#roleTabs .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-role") === role);
+      });
+      document.getElementById("view-" + role).classList.add("active");
+    }
+
+    function logout() {
+      state.currentUser = null;
+      saveState();
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+      document.getElementById("usernameInput").value = "";
+      document.getElementById("passwordInput").value = "";
+    }
+
+    function addCoach(e) {
+      e.preventDefault();
+      const name = document.getElementById("coachNameInput").value.trim();
+      const credit = Number(document.getElementById("coachCreditInput").value || 0);
+      const fee = Number(document.getElementById("coachFeeInput").value || 0);
+      if (!name) return;
+
+      state.coaches.push({
+        id: "coach_" + Date.now(),
+        name,
+        credit,
+        fee
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+    }
+
+    function adjustCoachCredit(id, delta) {
+      const coach = state.coaches.find(c => c.id === id);
+      if (!coach) return;
+      coach.credit = Math.max(0, coach.credit + delta);
+      saveState();
+      renderAll();
+    }
+
+    function addAthlete(e) {
+      e.preventDefault();
+      if (isCurrentCoachLocked()) {
+        alert("اشتراک عددی مربی تمام شده و قفل است.");
+        return;
+      }
+
+      const name = document.getElementById("athNameInput").value.trim();
+      const gender = document.getElementById("athGenderInput").value;
+      const weight = Number(document.getElementById("athWeightInput").value || 0);
+      const insurance = document.getElementById("athInsuranceInput").value;
+      const cycle = document.getElementById("athCycleInput").value.trim() || "-";
+      const note = document.getElementById("athNoteInput").value.trim() || "-";
+
+      state.athletes.push({
+        id: "ath" + (100 + state.athletes.length + 1),
+        name,
+        gender,
+        weight,
+        insurance,
+        cycle,
+        note
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+    }
+
+    function isCurrentCoachLocked() {
+      if (!state.currentUser || state.currentUser.role !== "coach") return false;
+      const coach = state.coaches.find(c => c.id === state.currentUser.username);
+      return coach ? coach.credit <= 0 : false;
+    }
+
+    function updateMyWeight() {
+      const val = Number(document.getElementById("myNewWeightInput").value);
+      if (!val) return;
+      const target = state.athletes.find(a => a.id === state.currentUser?.username) || state.athletes[0];
+      if (target) {
+        target.weight = val;
+        saveState();
+        document.getElementById("myNewWeightInput").value = "";
+        renderAll();
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chatTextInput");
+      const text = input.value.trim();
+      if (!text || !state.currentUser) return;
+      state.messages.push({
+        sender: state.currentUser.name,
+        time: "اکنون",
+        text
+      });
+      input.value = "";
+      saveState();
+      renderChat();
+    }
+
+    function exportBackup() {
+      state.lastBackup = new Date().toLocaleTimeString("fa-IR");
+      saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "koohibox-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      renderAll();
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chatMessagesBox");
+      box.innerHTML = state.messages.map(m => `
+        <div class="chat-item">
+          <div class="chat-meta">${m.sender} • ${m.time}</div>
+          <div>${m.text}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAll() {
+      const totalRevenue = state.coaches.reduce((sum, c) => sum + Number(c.fee || 0), 0);
+      document.getElementById("adminRevenue").textContent = totalRevenue.toLocaleString("fa-IR");
+      document.getElementById("adminCoachCount").textContent = state.coaches.length.toLocaleString("fa-IR");
+      document.getElementById("adminAthleteCount").textContent = state.athletes.length.toLocaleString("fa-IR");
+      document.getElementById("lastBackupLabel").textContent = state.lastBackup;
+
+      document.getElementById("coachLockBanner").style.display = isCurrentCoachLocked() ? "block" : "none";
+
+      document.getElementById("coachesTableBody").innerHTML = state.coaches.map(c => {
+        const locked = c.credit <= 0;
+        return `
+          <tr>
+            <td>${c.name}</td>
+            <td>${c.credit}</td>
+            <td>${locked ? '<span style="color:var(--danger);">قفل‌شده</span>' : '<span style="color:var(--accent);">فعال</span>'}</td>
+            <td>${Number(c.fee || 0).toLocaleString("fa-IR")}</td>
+            <td>
+              <button class="btn btn-ghost" style="padding:4px 10px;" onclick="adjustCoachCredit('${c.id}', 10)">+10</button>
+              <button class="btn btn-danger" style="padding:4px 10px;" onclick="adjustCoachCredit('${c.id}', -5)">-5</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("athletesTableBody").innerHTML = state.athletes.map(a => `
+        <tr>
+          <td>${a.name}</td>
+          <td>${a.gender}</td>
+          <td>${a.weight} kg</td>
+          <td>${a.insurance}</td>
+          <td>${a.cycle}</td>
+          <td>${a.note}</td>
+        </tr>
+      `).join("");
+
+      const athlete = state.athletes.find(a => a.id === state.currentUser?.username) || state.athletes[0];
+      if (athlete) {
+        document.getElementById("myProfileSummary").innerHTML = `
+          <strong>نام:</strong> ${athlete.name}<br/>
+          <strong>سانس:</strong> ${athlete.gender}<br/>
+          <strong>وزن ثبت‌شده:</strong> ${athlete.weight} کیلوگرم<br/>
+          <strong>وضعیت بیمه:</strong> ${athlete.insurance}<br/>
+          <strong>برنامه / یادداشت:</strong> ${athlete.note}
+        `;
+      }
+
+      renderChat();
+    }
+
+    renderJalaliDate();
+    if (state.currentUser) {
+      loginSuccess(state.currentUser);
+    }
+  </script>
+</body>
+</html>
