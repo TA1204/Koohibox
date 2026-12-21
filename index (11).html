@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورود</title>
+  <style>
+    :root {
+      --bg: #080a0b;
+      --surface: #111517;
+      --surface-2: #171c20;
+      --border: #242c32;
+      --text: #f3f6f8;
+      --muted: #8f9ca6;
+      --accent: #a3e635;
+      --accent-ink: #080a0b;
+      --danger: #f87171;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.7;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    #loginScreen {
+      min-height: calc(100vh - 32px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      padding-top: 46px;
+    }
+
+    .login-corner-meta {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: both;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .err-text {
+      color: var(--danger);
+      font-size: 0.84rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    #panelScreen {
+      display: none;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+
+    .topbar-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .club-banner-card {
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .club-font-1 {
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      font-size: 2.15rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .club-font-2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .club-font-3 {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--accent);
+    }
+
+    .club-font-4 {
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif;
+      font-size: 2.05rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .club-font-5 {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+    }
+
+    .style-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .style-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .style-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .style-item .st-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-box .k {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-box .v {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .stat-box .sub-v {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 7px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--accent);
+    }
+
+    .athlete-name-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .lock-alert {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    #athleteProfileScreen {
+      display: none;
+    }
+
+    .profile-top-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .month-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .month-pill {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .month-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .profile-sheet {
+      background: var(--surface);
+      border: 2px solid rgba(248, 113, 113, 0.55);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .profile-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .avatar-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid var(--danger);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wireframe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .wf-box {
+      background: var(--surface-2);
+      border: 2px solid rgba(248, 113, 113, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .wf-title {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .wf-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .wf-notes-box {
+      background: var(--surface-2);
+      border: 2px solid rgba(248, 113, 113, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 110px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- صفحه لاگین بدون هدر اضافی -->
+    <section id="loginScreen">
+      <form class="login-box" id="loginForm" onsubmit="loginSubmit(event)">
+        <div class="login-corner-meta">
+          <span id="loginDateTime">...</span>
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" id="langFaBtn" onclick="setLang('fa')">FA</button>
+            <button type="button" class="lang-btn" id="langEnBtn" onclick="setLang('en')">EN</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loginUser" id="lblUser">نام کاربری</label>
+          <input id="loginUser" type="text" required autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="loginPass" id="lblPass">رمز عبور</label>
+          <input id="loginPass" type="password" required autocomplete="current-password" />
+        </div>
+
+        <button class="btn" type="submit" id="loginBtn" style="width:100%;">ورود</button>
+        <div class="err-text" id="loginErr"></div>
+      </form>
+    </section>
+
+    <!-- پنل اصلی پس از ورود -->
+    <main id="panelScreen">
+      <div class="topbar">
+        <div>
+          <div class="topbar-sub" id="userBadge">-</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnCreds" onclick="toggleCredBox()">تغییر یوزر و پسورد</button>
+          <button class="btn btn-ghost" id="btnApi" onclick="toggleApiBox()">API</button>
+          <button class="btn btn-danger" id="btnLogout" onclick="logoutUser()">خروج</button>
+        </div>
+      </div>
+
+      <!-- بنر اسم باشگاه فقط برای مربی و شاگرد -->
+      <div class="club-banner-card" id="clubBannerCard">
+        <div id="clubBannerText" class="club-font-1">TOHID GYM</div>
+      </div>
+
+      <!-- تغییر یوزر و پسورد -->
+      <section class="panel-card" id="credBox" style="display:none;">
+        <div class="card-head">
+          <h2>تغییر یوزرنیم و پسورد</h2>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeSubPanel('credBox')">بازگشت</button>
+        </div>
+
+        <form id="adminCredForm" onsubmit="changeAdminCreds(event)" class="grid-2" style="display:none;">
+          <div class="field">
+            <label>نام کاربری جدید مدیر</label>
+            <input id="newAdminUser" type="text" required />
+          </div>
+          <div class="field">
+            <label>رمز عبور جدید مدیر</label>
+            <input id="newAdminPass" type="password" required />
+          </div>
+          <div class="field" style="grid-column:1/-1;margin-bottom:0;">
+            <button class="btn" type="submit">ذخیره یوزر و پسورد مدیر</button>
+          </div>
+        </form>
+
+        <form id="coachAthleteCredForm" onsubmit="changeCoachAthleteCreds(event)" class="grid-2" style="display:none;">
+          <div class="field">
+            <label>انتخاب شاگرد</label>
+            <select id="selectCoachAthlete" onchange="syncCoachAthleteCredInputs()"></select>
+          </div>
+          <div class="field">
+            <label>نام کاربری جدید شاگرد</label>
+            <input id="newCoachAthUser" type="text" required />
+          </div>
+          <div class="field">
+            <label>رمز عبور جدید شاگرد</label>
+            <input id="newCoachAthPass" type="text" required />
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button class="btn" type="submit" style="width:100%;">ذخیره یوزر و پسورد شاگرد</button>
+          </div>
+        </form>
+
+        <div class="status-note" id="credStatus"></div>
+      </section>
+
+      <!-- بخش API -->
+      <section class="panel-card" id="apiBox" style="display:none;">
+        <div class="card-head">
+          <h2>API</h2>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeSubPanel('apiBox')">بازگشت</button>
+        </div>
+
+        <div id="adminGithubSection" style="display:none;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+          <h3 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">آپدیت گیت‌هاب</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label>نام کاربری گیت‌هاب</label>
+              <input id="ghOwner" type="text" placeholder="ta1204" />
+            </div>
+            <div class="field">
+              <label>نام مخزن</label>
+              <input id="ghRepo" type="text" placeholder="Koohibox" />
+            </div>
+            <div class="field">
+              <label>شاخه (Branch)</label>
+              <input id="ghBranch" type="text" value="main" />
+            </div>
+            <div class="field">
+              <label>توکن گیت‌هاب</label>
+              <input id="ghToken" type="password" placeholder="github_pat_..." />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" onclick="saveApiConfig()">ذخیره گیت‌هاب</button>
+            <button class="btn btn-ghost" onclick="updateGitHubFile()">آپدیت گیت‌هاب</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="k" style="color:var(--accent);font-weight:700;margin-bottom:8px;">تلگرام</div>
+            <div class="field">
+              <label>توکن ربات تلگرام</label>
+              <input id="tgToken" type="text" placeholder="توکن ربات تلگرام" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>شناسه چت تلگرام (Chat ID)</label>
+              <input id="tgChatId" type="text" placeholder="Chat ID تلگرام" />
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="k" style="color:var(--accent);font-weight:700;margin-bottom:8px;">بله</div>
+            <div class="field">
+              <label>توکن ربات بله</label>
+              <input id="baleToken" type="text" placeholder="توکن ربات بله" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>شناسه چت بله (Chat ID)</label>
+              <input id="baleChatId" type="text" placeholder="Chat ID بله" />
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn" onclick="saveApiConfig()">ذخیره تلگرام و بله</button>
+        </div>
+        <div class="status-note" id="apiStatus"></div>
+      </section>
+
+      <!-- ۱. پنل مدیریت (tohid / 0910) -->
+      <section id="adminSection" style="display:none;">
+        <!-- جمع‌بندی درآمد ماه گذشته بر اساس شهریه واریزی شاگردان + سهم مربی‌ها -->
+        <div class="stats">
+          <div class="stat-box">
+            <div class="k">جمع‌بندی درآمد شهریه شاگردان (۱ ماه گذشته - تومان)</div>
+            <div class="v" id="statLastMonthTuition">۰</div>
+            <div class="sub-v" id="statTuitionCountSub">۰ واریزی ثبت‌شده</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">جمع کل درآمد ماهانه (شهریه شاگردان + مربی‌ها - تومان)</div>
+            <div class="v" id="statGrandTotalIncome">۰</div>
+            <div class="sub-v" id="statCoachFeeSub">سهم مربی‌ها: ۰ تومان</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">تعداد مربی‌ها و شاگردها</div>
+            <div class="v" id="statCountsSummary">۰ مربی • ۰ شاگرد</div>
+            <div class="sub-v">محاسبه خودکار هنگام ثبت شاگرد</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head">
+            <h2>مدیریت مربی‌ها و ساخت یوزر / پسورد</h2>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="logoutUser()">بازگشت</button>
+          </div>
+
+          <form onsubmit="addCoach(event)" class="grid-2">
+            <div class="field">
+              <label>نام مربی</label>
+              <input id="coachName" type="text" required placeholder="نام مربی" />
+            </div>
+            <div class="field">
+              <label>جنسیت مربی</label>
+              <select id="coachGender">
+                <option value="آقا">آقا</option>
+                <option value="خانم">خانم</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>اسم باشگاه</label>
+              <input id="coachClubInput" type="text" value="TOHID GYM" oninput="refreshStyleGalleryText()" required />
+            </div>
+            <div class="field">
+              <label>یوزرنیم مربی</label>
+              <input id="coachUser" type="text" required placeholder="یوزرنیم مربی" />
+            </div>
+            <div class="field">
+              <label>پسورد مربی</label>
+              <input id="coachPass" type="text" required placeholder="پسورد مربی" />
+            </div>
+            <div class="field">
+              <label>مدت زمان اشتراک مربی (روز)</label>
+              <input id="coachDays" type="number" min="0" value="30" required />
+            </div>
+            <div class="field">
+              <label>شهریه ماهانه سهم باشگاه (تومان)</label>
+              <input id="coachFee" type="number" min="0" value="5000000" required />
+            </div>
+
+            <div class="field" style="grid-column:1/-1;">
+              <label>انتخاب فونت اسم باشگاه (۵ مدل بدون خط اضافه)</label>
+              <div class="style-gallery" id="styleGallery">
+                <div class="style-item active" data-style="1" onclick="chooseClubStyle(1)">
+                  <span class="st-label">فونت ۱</span>
+                  <div class="club-font-1" style="font-size:1.1rem;letter-spacing:1.5px;">TOHID GYM</div>
+                </div>
+                <div class="style-item" data-style="2" onclick="chooseClubStyle(2)">
+                  <span class="st-label">فونت ۲</span>
+                  <div class="club-font-2" style="font-size:1.05rem;letter-spacing:1px;">TOHID GYM</div>
+                </div>
+                <div class="style-item" data-style="3" onclick="chooseClubStyle(3)">
+                  <span class="st-label">فونت ۳</span>
+                  <div class="club-font-3" style="font-size:0.95rem;letter-spacing:2px;">TOHID GYM</div>
+                </div>
+                <div class="style-item" data-style="4" onclick="chooseClubStyle(4)">
+                  <span class="st-label">فونت ۴</span>
+                  <div class="club-font-4" style="font-size:1.1rem;letter-spacing:1px;">TOHID GYM</div>
+                </div>
+                <div class="style-item" data-style="5" onclick="chooseClubStyle(5)">
+                  <span class="st-label">فونت ۵</span>
+                  <div class="club-font-5" style="font-size:1.05rem;">TOHID GYM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="grid-column:1/-1;margin-bottom:0;">
+              <button class="btn" type="submit">ثبت مربی</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نام مربی</th>
+                  <th>جنسیت</th>
+                  <th>اسم باشگاه</th>
+                  <th>فونت</th>
+                  <th>یوزرنیم</th>
+                  <th>پسورد</th>
+                  <th>مدت (روز)</th>
+                  <th>وضعیت</th>
+                  <th>درآمد ماهانه</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="adminCoachTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ۲. پنل مربی -->
+      <section id="coachSection" style="display:none;">
+        <div class="stats">
+          <div class="stat-box">
+            <div class="k">مدت زمان باقی‌مانده اشتراک مربی</div>
+            <div class="v" id="coachRemainingDaysDisplay">۰ روز</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">جمع شهریه واریزی شاگردان من (۱ ماه گذشته - تومان)</div>
+            <div class="v" id="coachTuitionSumDisplay">۰ تومان</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">تعداد شاگردان من</div>
+            <div class="v" id="coachAthleteCountDisplay">۰</div>
+          </div>
+        </div>
+
+        <div class="lock-alert" id="coachLockAlert">
+          مدت زمان اشتراک شما تمام شده است؛ برای ثبت شاگرد جدید، مدت روز اشتراک را در پنل مدیریت شارژ کنید.
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head">
+            <h2>افزودن و مدیریت شاگردان</h2>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="logoutUser()">بازگشت</button>
+          </div>
+
+          <form onsubmit="addAthlete(event)" class="grid-2">
+            <div class="field">
+              <label>نام و نام خانوادگی شاگرد</label>
+              <input id="athName" type="text" required placeholder="نام و نام خانوادگی" />
+            </div>
+            <div class="field">
+              <label>مبلغ شهریه واریزی شاگرد (تومان)</label>
+              <input id="athTuitionPaid" type="number" min="0" value="2000000" required placeholder="مثال: 2000000 یا 5000000" />
+            </div>
+            <div class="field">
+              <label>شماره تماس</label>
+              <input id="athPhone" type="tel" required placeholder="09..." />
+            </div>
+            <div class="field">
+              <label>تاریخ تولد (شمسی: YYYY/MM/DD)</label>
+              <input id="athBirth" type="text" required placeholder="مثال: 1378/10/15" />
+            </div>
+            <div class="field">
+              <label>مدت اشتراک (روز)</label>
+              <input id="athSubDays" type="number" min="1" value="30" required />
+            </div>
+            <div class="field">
+              <label>وزن (کیلوگرم)</label>
+              <input id="athWeight" type="number" step="0.1" required placeholder="75.0" />
+            </div>
+            <div class="field">
+              <label>بیمه ورزشی</label>
+              <select id="athInsurance">
+                <option value="دارد">دارد</option>
+                <option value="ندارد">ندارد</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>عکس پروفایل شاگرد</label>
+              <input id="athAvatarFile" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label>یوزرنیم شاگرد</label>
+              <input id="athUser" type="text" required placeholder="یوزرنیم شاگرد" />
+            </div>
+            <div class="field">
+              <label>پسورد شاگرد</label>
+              <input id="athPass" type="text" required placeholder="پسورد شاگرد" />
+            </div>
+            <div class="field" id="coachCycleInputWrap" style="display:none;">
+              <label>وضعیت دوران قاعدگی (تاریخ / روز مانده / چندم حدودی)</label>
+              <input id="athCycle" type="text" placeholder="مثال: روز ۲ سیکل • حدود ۵ روز مانده" />
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>توضیحات شاگرد</label>
+              <textarea id="athNotes" placeholder="توضیحات شاگرد..."></textarea>
+            </div>
+            <div class="field" style="grid-column:1/-1;margin-bottom:0;">
+              <button class="btn" type="submit">ثبت شاگرد</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نام و نام خانوادگی (پروفایل)</th>
+                  <th>شهریه واریزی (تومان)</th>
+                  <th>شماره تماس</th>
+                  <th>اشتراک (روز)</th>
+                  <th>وزن</th>
+                  <th>بیمه</th>
+                  <th id="coachCycleColHeader" style="display:none;">دوران قاعدگی</th>
+                </tr>
+              </thead>
+              <tbody id="coachAthleteTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ۳. پنل شاگرد (فقط اطلاعات خودش) -->
+      <section id="athleteSection" style="display:none;">
+        <div class="panel-card">
+          <div class="card-head">
+            <h2>اطلاعات من</h2>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="logoutUser()">بازگشت</button>
+          </div>
+          <div id="athleteOwnSelfView"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- صفحه پروفایل شاگرد و تاریخچه ماه به ماه -->
+    <section id="athleteProfileScreen">
+      <div class="profile-top-tabs">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-ghost" onclick="backFromAthleteProfile()">بازگشت</button>
+          <button type="button" class="btn" id="tabProfileCurrent" onclick="setProfileTab('current')">پروفایل</button>
+          <button type="button" class="btn btn-ghost" id="tabProfileHistory" onclick="setProfileTab('history')">تاریخچه</button>
+        </div>
+        <div class="topbar-sub" id="profileContextBadge">-</div>
+      </div>
+
+      <div class="month-pills" id="historyMonthPills" style="display:none;"></div>
+      <div class="profile-sheet" id="profileSheetContainer"></div>
+    </section>
+  </div>
+
+  <!-- مودال ویرایش مربی -->
+  <div class="modal-backdrop" id="editCoachModal">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2>ویرایش مربی</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeCoachEditModal()">بازگشت</button>
+      </div>
+      <form onsubmit="saveCoachEdit(event)" class="grid-2">
+        <input id="editCoachId" type="hidden" />
+        <div class="field">
+          <label>نام مربی</label>
+          <input id="editCoachName" type="text" required />
+        </div>
+        <div class="field">
+          <label>جنسیت مربی</label>
+          <select id="editCoachGender">
+            <option value="آقا">آقا</option>
+            <option value="خانم">خانم</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>اسم باشگاه</label>
+          <input id="editCoachClub" type="text" required />
+        </div>
+        <div class="field">
+          <label>فونت اسم باشگاه (۱ تا ۵)</label>
+          <select id="editCoachStyle">
+            <option value="1">فونت ۱</option>
+            <option value="2">فونت ۲</option>
+            <option value="3">فونت ۳</option>
+            <option value="4">فونت ۴</option>
+            <option value="5">فونت ۵</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>یوزرنیم مربی</label>
+          <input id="editCoachUser" type="text" required />
+        </div>
+        <div class="field">
+          <label>پسورد مربی</label>
+          <input id="editCoachPass" type="text" required />
+        </div>
+        <div class="field">
+          <label>مدت زمان اشتراک مربی (روز)</label>
+          <input id="editCoachDays" type="number" min="0" required />
+        </div>
+        <div class="field">
+          <label>شهریه ماهانه سهم باشگاه (تومان)</label>
+          <input id="editCoachFee" type="number" min="0" required />
+        </div>
+        <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeCoachEditModal()">انصراف</button>
+          <button type="submit" class="btn">ذخیره تغییرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "koohibox_v9_state";
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+    function getTodayJalaliStr() {
+      try {
+        return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+      } catch (e) {
+        return "1405/09/30";
+      }
+    }
+
+    function addDaysJalaliDisplay(days) {
+      const d = new Date(Date.now() + Number(days || 0) * 86400000);
+      try {
+        return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(d);
+      } catch (e) {
+        return getTodayJalaliStr();
+      }
+    }
+
+    function daysUntilBirthday(birthStr) {
+      const m = String(birthStr || "").match(/(\d{1,2})\D+(\d{1,2})\s*$/);
+      if (!m) return "-";
+      const bMonth = Number(m[1]);
+      const bDay = Number(m[2]);
+      if (bMonth < 1 || bMonth > 12 || bDay < 1 || bDay > 31) return "-";
+
+      const todayStr = getTodayJalaliStr().replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+      const parts = todayStr.split("/");
+      if (parts.length < 3) return "-";
+      const tMonth = Number(parts[1]);
+      const tDay = Number(parts[2]);
+
+      const todayOrdinal = tMonth * 30 + tDay;
+      let bOrdinal = bMonth * 30 + bDay;
+      if (bOrdinal < todayOrdinal) bOrdinal += 365;
+      return `${bOrdinal - todayOrdinal} روز`;
+    }
+
+    const defaultState = {
+      lang: "fa",
+      selectedStyle: 1,
+      admin: {
+        id: "admin_1",
+        name: "توحید",
+        username: "tohid",
+        password: "0910"
+      },
+      coaches: [
+        {
+          id: "coach_male",
+          name: "مربی آقایان",
+          gender: "آقا",
+          clubName: "TOHID GYM",
+          styleId: 1,
+          username: "coach_m",
+          password: "123",
+          daysLeft: 30,
+          fee: 6000000
+        },
+        {
+          id: "coach_female",
+          name: "مربی بانوان",
+          gender: "خانم",
+          clubName: "TOHID GYM",
+          styleId: 2,
+          username: "coach_f",
+          password: "123",
+          daysLeft: 25,
+          fee: 5000000
+        }
+      ],
+      athletes: [
+        {
+          id: "ath_male_1",
+          coachId: "coach_male",
+          name: "پویا رضایی",
+          tuitionPaid: 2000000,
+          paidAt: Date.now(),
+          phone: "09120000001",
+          birthDate: "1378/10/25",
+          subDays: 28,
+          startJalali: getTodayJalaliStr(),
+          username: "ath1",
+          password: "123",
+          gender: "آقا",
+          weight: 76.0,
+          insurance: "دارد",
+          cycle: "-",
+          avatar: "",
+          notes: "برنامه تمرینی و توضیحات شاگرد آقایان...",
+          monthHistory: {
+            1: { weight: 78.5, subDays: 30, insurance: "دارد", notes: "ماه ۱: شروع تمرینات پایه" },
+            2: { weight: 77.8, subDays: 29, insurance: "دارد", notes: "ماه ۲: افزایش استقامت" },
+            3: { weight: 77.0, subDays: 28, insurance: "دارد", notes: "ماه ۳: بهبود قدرت" },
+            4: { weight: 76.6, subDays: 28, insurance: "دارد", notes: "ماه ۴: تثبیت وزن" },
+            5: { weight: 76.3, subDays: 28, insurance: "دارد", notes: "ماه ۵: آمادگی جسمانی" },
+            6: { weight: 76.0, subDays: 28, insurance: "دارد", notes: "ماه ۶: وضعیت فعلی" }
+          }
+        },
+        {
+          id: "ath_female_1",
+          coachId: "coach_female",
+          name: "سارا محمدی",
+          tuitionPaid: 5000000,
+          paidAt: Date.now(),
+          phone: "09120000002",
+          birthDate: "1380/11/10",
+          subDays: 22,
+          startJalali: getTodayJalaliStr(),
+          username: "ath2",
+          password: "123",
+          gender: "خانم",
+          weight: 58.0,
+          insurance: "دارد",
+          cycle: "روز ۲ سیکل • حدود ۶ روز مانده",
+          avatar: "",
+          notes: "برنامه تمرینی و توضیحات شاگرد بانوان...",
+          monthHistory: {
+            1: { weight: 60.0, subDays: 30, insurance: "دارد", cycle: "روز ۱ سیکل", notes: "ماه ۱: شروع دوره" },
+            2: { weight: 59.4, subDays: 28, insurance: "دارد", cycle: "روز ۳ سیکل", notes: "ماه ۲: ادامه برنامه" },
+            3: { weight: 58.9, subDays: 25, insurance: "دارد", cycle: "روز ۲ سیکل", notes: "ماه ۳: پیشرفت مطلوب" },
+            4: { weight: 58.6, subDays: 24, insurance: "دارد", cycle: "روز ۴ سیکل", notes: "ماه ۴: حفظ تعادل" },
+            5: { weight: 58.2, subDays: 23, insurance: "دارد", cycle: "روز ۱ سیکل", notes: "ماه ۵: ارزیابی مجدد" },
+            6: { weight: 58.0, subDays: 22, insurance: "دارد", cycle: "روز ۲ سیکل • حدود ۶ روز مانده", notes: "ماه ۶: وضعیت فعلی" }
+          }
+        }
+      ],
+      api: {
+        ghOwner: "ta1204",
+        ghRepo: "Koohibox",
+        ghBranch: "main",
+        ghToken: "",
+        tgToken: "",
+        tgChatId: "",
+        baleToken: "",
+        baleChatId: ""
+      },
+      session: null,
+      activeProfileAthleteId: null,
+      profileTab: "current",
+      selectedHistoryMonth: 6
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          admin: { ...defaultState.admin, ...(parsed.admin || {}) },
+          api: { ...defaultState.api, ...(parsed.api || {}) }
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+
+    function isWithinLastMonth(ts) {
+      const timeVal = Number(ts || 0);
+      if (!timeVal) return true;
+      return (Date.now() - timeVal) <= THIRTY_DAYS_MS;
+    }
+
+    function getLastMonthAthletesTuition() {
+      const recent = state.athletes.filter(a => isWithinLastMonth(a.paidAt));
+      const sum = recent.reduce((acc, a) => acc + Number(a.tuitionPaid || 0), 0);
+      return { sum, count: recent.length };
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      saveState();
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "fa";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.getElementById("langFaBtn").classList.toggle("active", !isEn);
+      document.getElementById("langEnBtn").classList.toggle("active", isEn);
+      document.getElementById("lblUser").textContent = isEn ? "Username" : "نام کاربری";
+      document.getElementById("lblPass").textContent = isEn ? "Password" : "رمز عبور";
+      document.getElementById("loginBtn").textContent = isEn ? "Login" : "ورود";
+      updateClockAndDate();
+    }
+
+    function updateClockAndDate() {
+      const now = new Date();
+      let jalaliDate = "";
+      try {
+        jalaliDate = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(now);
+      } catch (e) {
+        jalaliDate = now.toLocaleDateString("fa-IR");
+      }
+
+      let tehranTime = "";
+      try {
+        tehranTime = new Intl.DateTimeFormat("fa-IR", {
+          timeZone: "Asia/Tehran",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        }).format(now);
+      } catch (e) {
+        tehranTime = now.toLocaleTimeString("fa-IR");
+      }
+
+      const textVal = state.lang === "en"
+        ? `${jalaliDate} | Tehran ${tehranTime}`
+        : `${jalaliDate} | تهران ${tehranTime}`;
+
+      const el = document.getElementById("loginDateTime");
+      if (el) {
+        el.style.display = "inline-block";
+        el.textContent = textVal;
+      }
+    }
+
+    function chooseClubStyle(styleNum) {
+      state.selectedStyle = Number(styleNum);
+      saveState();
+      document.querySelectorAll("#styleGallery .style-item").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.style) === state.selectedStyle);
+      });
+      refreshStyleGalleryText();
+    }
+
+    function refreshStyleGalleryText() {
+      const val = (document.getElementById("coachClubInput")?.value || "").trim() || "TOHID GYM";
+      document.querySelectorAll("#styleGallery .style-item > div").forEach(div => {
+        div.textContent = val;
+      });
+    }
+
+    function loginSubmit(e) {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value.trim();
+      const err = document.getElementById("loginErr");
+      err.textContent = "";
+
+      if ((u === "tohid" && p === "0910") || (u === state.admin.username && p === state.admin.password)) {
+        state.session = { role: "admin", id: state.admin.id };
+        state.activeProfileAthleteId = null;
+        saveState();
+        openPanel();
+        return;
+      }
+
+      const coach = state.coaches.find(c => c.username === u && c.password === p);
+      if (coach) {
+        state.session = { role: "coach", id: coach.id };
+        state.activeProfileAthleteId = null;
+        saveState();
+        openPanel();
+        return;
+      }
+
+      const athlete = state.athletes.find(a => a.username === u && a.password === p);
+      if (athlete) {
+        state.session = { role: "athlete", id: athlete.id };
+        state.activeProfileAthleteId = null;
+        saveState();
+        openPanel();
+        return;
+      }
+
+      err.textContent = state.lang === "en" ? "Invalid credentials." : "نام کاربری یا رمز عبور اشتباه است.";
+    }
+
+    function logoutUser() {
+      state.session = null;
+      state.activeProfileAthleteId = null;
+      saveState();
+      document.getElementById("panelScreen").style.display = "none";
+      document.getElementById("athleteProfileScreen").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("loginUser").value = "";
+      document.getElementById("loginPass").value = "";
+      document.getElementById("loginErr").textContent = "";
+      updateClockAndDate();
+    }
+
+    function closeSubPanel(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function openPanel() {
+      if (!state.session) return;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("athleteProfileScreen").style.display = "none";
+      document.getElementById("panelScreen").style.display = "block";
+
+      document.getElementById("adminSection").style.display = "none";
+      document.getElementById("coachSection").style.display = "none";
+      document.getElementById("athleteSection").style.display = "none";
+      document.getElementById("clubBannerCard").style.display = "none";
+      document.getElementById("credBox").style.display = "none";
+      document.getElementById("apiBox").style.display = "none";
+
+      const role = state.session.role;
+
+      if (role === "admin") {
+        document.getElementById("userBadge").textContent = `${state.admin.name} (${state.admin.username})`;
+        document.getElementById("adminSection").style.display = "block";
+        document.getElementById("btnCreds").style.display = "inline-block";
+        document.getElementById("btnApi").style.display = "inline-block";
+        chooseClubStyle(state.selectedStyle || 1);
+      } else if (role === "coach") {
+        const coach = state.coaches.find(c => c.id === state.session.id);
+        if (!coach) return logoutUser();
+        document.getElementById("userBadge").textContent = `${coach.name} (${coach.gender}) • ${coach.daysLeft} روز باقی‌مانده`;
+        document.getElementById("coachSection").style.display = "block";
+        document.getElementById("btnCreds").style.display = "inline-block";
+        document.getElementById("btnApi").style.display = "inline-block";
+
+        const banner = document.getElementById("clubBannerCard");
+        const bannerText = document.getElementById("clubBannerText");
+        banner.style.display = "block";
+        bannerText.className = "club-font-" + (coach.styleId || 1);
+        bannerText.textContent = coach.clubName || "TOHID GYM";
+
+        const isFemale = coach.gender === "خانم";
+        document.getElementById("coachCycleInputWrap").style.display = isFemale ? "block" : "none";
+        document.getElementById("coachCycleColHeader").style.display = isFemale ? "table-cell" : "none";
+      } else if (role === "athlete") {
+        const ath = state.athletes.find(a => a.id === state.session.id);
+        if (!ath) return logoutUser();
+        const coach = state.coaches.find(c => c.id === ath.coachId);
+        document.getElementById("userBadge").textContent = `${ath.name} (${ath.username})`;
+        document.getElementById("athleteSection").style.display = "block";
+        document.getElementById("btnCreds").style.display = "none";
+        document.getElementById("btnApi").style.display = "none";
+
+        if (coach) {
+          const banner = document.getElementById("clubBannerCard");
+          const bannerText = document.getElementById("clubBannerText");
+          banner.style.display = "block";
+          bannerText.className = "club-font-" + (coach.styleId || 1);
+          bannerText.textContent = coach.clubName || "TOHID GYM";
+        }
+      }
+
+      renderAll();
+    }
+
+    function toggleCredBox() {
+      const box = document.getElementById("credBox");
+      const next = box.style.display === "none" ? "block" : "none";
+      box.style.display = next;
+      document.getElementById("credStatus").textContent = "";
+
+      const role = state.session?.role;
+      document.getElementById("adminCredForm").style.display = role === "admin" ? "grid" : "none";
+      document.getElementById("coachAthleteCredForm").style.display = role === "coach" ? "grid" : "none";
+
+      if (role === "admin") {
+        document.getElementById("newAdminUser").value = state.admin.username;
+        document.getElementById("newAdminPass").value = state.admin.password;
+      } else if (role === "coach") {
+        populateCoachAthletesDropdown();
+      }
+    }
+
+    function changeAdminCreds(e) {
+      e.preventDefault();
+      const nu = document.getElementById("newAdminUser").value.trim();
+      const np = document.getElementById("newAdminPass").value.trim();
+      if (!nu || !np) return;
+      state.admin.username = nu;
+      state.admin.password = np;
+      saveState();
+      document.getElementById("credStatus").textContent = "یوزرنیم و پسورد مدیر ذخیره شد.";
+      document.getElementById("userBadge").textContent = `${state.admin.name} (${state.admin.username})`;
+    }
+
+    function populateCoachAthletesDropdown() {
+      const sel = document.getElementById("selectCoachAthlete");
+      const list = state.athletes.filter(a => a.coachId === state.session?.id);
+      sel.innerHTML = list.map(a => `<option value="${a.id}">${a.name} (${a.username})</option>`).join("");
+      syncCoachAthleteCredInputs();
+    }
+
+    function syncCoachAthleteCredInputs() {
+      const id = document.getElementById("selectCoachAthlete").value;
+      const ath = state.athletes.find(a => a.id === id);
+      document.getElementById("newCoachAthUser").value = ath ? ath.username : "";
+      document.getElementById("newCoachAthPass").value = ath ? ath.password : "";
+    }
+
+    function changeCoachAthleteCreds(e) {
+      e.preventDefault();
+      const id = document.getElementById("selectCoachAthlete").value;
+      const nu = document.getElementById("newCoachAthUser").value.trim();
+      const np = document.getElementById("newCoachAthPass").value.trim();
+      const ath = state.athletes.find(a => a.id === id);
+      if (!ath || !nu || !np) return;
+      ath.username = nu;
+      ath.password = np;
+      saveState();
+      document.getElementById("credStatus").textContent = "یوزرنیم و پسورد شاگرد ذخیره شد.";
+      populateCoachAthletesDropdown();
+      renderAll();
+    }
+
+    function toggleApiBox() {
+      const box = document.getElementById("apiBox");
+      const next = box.style.display === "none" ? "block" : "none";
+      box.style.display = next;
+      document.getElementById("apiStatus").textContent = "";
+
+      const isAdmin = state.session?.role === "admin";
+      document.getElementById("adminGithubSection").style.display = isAdmin ? "block" : "none";
+
+      const cfg = state.api || {};
+      document.getElementById("ghOwner").value = cfg.ghOwner || "ta1204";
+      document.getElementById("ghRepo").value = cfg.ghRepo || "Koohibox";
+      document.getElementById("ghBranch").value = cfg.ghBranch || "main";
+      document.getElementById("ghToken").value = cfg.ghToken || "";
+      document.getElementById("tgToken").value = cfg.tgToken || "";
+      document.getElementById("tgChatId").value = cfg.tgChatId || "";
+      document.getElementById("baleToken").value = cfg.baleToken || "";
+      document.getElementById("baleChatId").value = cfg.baleChatId || "";
+    }
+
+    function saveApiConfig() {
+      const isAdmin = state.session?.role === "admin";
+      state.api = {
+        ...state.api,
+        ghOwner: isAdmin ? document.getElementById("ghOwner").value.trim() : state.api.ghOwner,
+        ghRepo: isAdmin ? document.getElementById("ghRepo").value.trim() : state.api.ghRepo,
+        ghBranch: isAdmin ? (document.getElementById("ghBranch").value.trim() || "main") : state.api.ghBranch,
+        ghToken: isAdmin ? document.getElementById("ghToken").value.trim() : state.api.ghToken,
+        tgToken: document.getElementById("tgToken").value.trim(),
+        tgChatId: document.getElementById("tgChatId").value.trim(),
+        baleToken: document.getElementById("baleToken").value.trim(),
+        baleChatId: document.getElementById("baleChatId").value.trim()
+      };
+      saveState();
+      document.getElementById("apiStatus").textContent = "تنظیمات API ذخیره شد.";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function updateGitHubFile() {
+      if (state.session?.role !== "admin") return;
+      saveApiConfig();
+      const cfg = state.api;
+      const st = document.getElementById("apiStatus");
+      if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) {
+        st.textContent = "نام کاربری، نام مخزن و توکن گیت‌هاب را وارد کنید.";
+        return;
+      }
+
+      st.textContent = "در حال آپدیت گیت‌هاب...";
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.ghOwner)}/${encodeURIComponent(cfg.ghRepo)}/contents/index.html`;
+      const headers = {
+        "Authorization": `Bearer ${cfg.ghToken}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        let sha;
+        const getResp = await fetch(`${url}?ref=${encodeURIComponent(cfg.ghBranch)}`, { headers });
+        if (getResp.ok) {
+          const data = await getResp.json();
+          sha = data.sha;
+        }
+
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const body = {
+          message: "Update index.html",
+          content: utf8ToBase64(htmlContent),
+          branch: cfg.ghBranch
+        };
+        if (sha) body.sha = sha;
+
+        const putResp = await fetch(url, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (putResp.ok) {
+          st.textContent = "فایل در گیت‌هاب آپدیت شد.";
+        } else {
+          const errObj = await putResp.json().catch(() => ({}));
+          st.textContent = "خطا: " + (errObj.message || putResp.status);
+        }
+      } catch (e) {
+        st.textContent = "خطا در ارتباط با گیت‌هاب.";
+      }
+    }
+
+    function addCoach(e) {
+      e.preventDefault();
+      const name = document.getElementById("coachName").value.trim();
+      const gender = document.getElementById("coachGender").value;
+      const clubName = document.getElementById("coachClubInput").value.trim() || "TOHID GYM";
+      const username = document.getElementById("coachUser").value.trim();
+      const password = document.getElementById("coachPass").value.trim();
+      const daysLeft = Number(document.getElementById("coachDays").value || 0);
+      const fee = Number(document.getElementById("coachFee").value || 0);
+      if (!name || !username || !password) return;
+
+      state.coaches.push({
+        id: "coach_" + Date.now(),
+        name,
+        gender,
+        clubName,
+        styleId: state.selectedStyle || 1,
+        username,
+        password,
+        daysLeft,
+        fee
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById("coachClubInput").value = "TOHID GYM";
+      refreshStyleGalleryText();
+      renderAll();
+    }
+
+    function openCoachEditModal(id) {
+      const c = state.coaches.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("editCoachId").value = c.id;
+      document.getElementById("editCoachName").value = c.name;
+      document.getElementById("editCoachGender").value = c.gender || "آقا";
+      document.getElementById("editCoachClub").value = c.clubName || "TOHID GYM";
+      document.getElementById("editCoachStyle").value = String(c.styleId || 1);
+      document.getElementById("editCoachUser").value = c.username;
+      document.getElementById("editCoachPass").value = c.password;
+      document.getElementById("editCoachDays").value = c.daysLeft ?? 30;
+      document.getElementById("editCoachFee").value = c.fee;
+      document.getElementById("editCoachModal").style.display = "flex";
+    }
+
+    function closeCoachEditModal() {
+      document.getElementById("editCoachModal").style.display = "none";
+    }
+
+    function saveCoachEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById("editCoachId").value;
+      const c = state.coaches.find(x => x.id === id);
+      if (!c) return;
+      c.name = document.getElementById("editCoachName").value.trim();
+      c.gender = document.getElementById("editCoachGender").value;
+      c.clubName = document.getElementById("editCoachClub").value.trim() || "TOHID GYM";
+      c.styleId = Number(document.getElementById("editCoachStyle").value || 1);
+      c.username = document.getElementById("editCoachUser").value.trim();
+      c.password = document.getElementById("editCoachPass").value.trim();
+      c.daysLeft = Math.max(0, Number(document.getElementById("editCoachDays").value || 0));
+      c.fee = Number(document.getElementById("editCoachFee").value || 0);
+      saveState();
+      closeCoachEditModal();
+      renderAll();
+    }
+
+    function deleteCoach(id) {
+      state.coaches = state.coaches.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function adjustCoachDays(id, delta) {
+      const c = state.coaches.find(x => x.id === id);
+      if (!c) return;
+      c.daysLeft = Math.max(0, Number(c.daysLeft || 0) + delta);
+      saveState();
+      renderAll();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise(resolve => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addAthlete(e) {
+      e.preventDefault();
+      const coach = state.coaches.find(c => c.id === state.session?.id);
+      if (!coach) return;
+      if (Number(coach.daysLeft || 0) <= 0) {
+        alert("مدت زمان اشتراک شما تمام شده است.");
+        return;
+      }
+
+      const name = document.getElementById("athName").value.trim();
+      const tuitionPaid = Math.max(0, Number(document.getElementById("athTuitionPaid").value || 0));
+      const phone = document.getElementById("athPhone").value.trim();
+      const birthDate = document.getElementById("athBirth").value.trim();
+      const subDays = Number(document.getElementById("athSubDays").value || 30);
+      const weight = Number(document.getElementById("athWeight").value || 0);
+      const insurance = document.getElementById("athInsurance").value;
+      const username = document.getElementById("athUser").value.trim();
+      const password = document.getElementById("athPass").value.trim();
+      const isFemale = coach.gender === "خانم";
+      const cycle = isFemale ? (document.getElementById("athCycle").value.trim() || "-") : "-";
+      const notes = document.getElementById("athNotes").value.trim();
+      const fileInput = document.getElementById("athAvatarFile");
+      const avatar = await readFileAsDataUrl(fileInput.files?.[0]);
+
+      if (!name || !username || !password) return;
+
+      const monthHistory = {};
+      for (let m = 1; m <= 6; m++) {
+        monthHistory[m] = {
+          weight,
+          subDays,
+          insurance,
+          cycle,
+          notes: notes || `گزارش ماه ${m}`
+        };
+      }
+
+      state.athletes.push({
+        id: "ath_" + Date.now(),
+        coachId: coach.id,
+        name,
+        tuitionPaid,
+        paidAt: Date.now(),
+        phone,
+        birthDate,
+        subDays,
+        startJalali: getTodayJalaliStr(),
+        username,
+        password,
+        gender: coach.gender,
+        weight,
+        insurance,
+        cycle,
+        avatar,
+        notes,
+        monthHistory
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById("athTuitionPaid").value = "2000000";
+      if (document.getElementById("credBox").style.display === "block") {
+        populateCoachAthletesDropdown();
+      }
+      renderAll();
+    }
+
+    function openAthleteProfile(athleteId) {
+      state.activeProfileAthleteId = athleteId;
+      state.profileTab = "current";
+      state.selectedHistoryMonth = 6;
+      saveState();
+
+      document.getElementById("panelScreen").style.display = "none";
+      document.getElementById("athleteProfileScreen").style.display = "block";
+      renderAthleteProfileScreen();
+    }
+
+    function backFromAthleteProfile() {
+      state.activeProfileAthleteId = null;
+      saveState();
+      openPanel();
+    }
+
+    function setProfileTab(tab) {
+      state.profileTab = tab;
+      saveState();
+      renderAthleteProfileScreen();
+    }
+
+    function selectHistoryMonth(monthNum) {
+      state.selectedHistoryMonth = Number(monthNum);
+      saveState();
+      renderAthleteProfileScreen();
+    }
+
+    function renderAthleteProfileScreen() {
+      const ath = state.athletes.find(a => a.id === state.activeProfileAthleteId);
+      if (!ath) return backFromAthleteProfile();
+
+      const isCurrent = state.profileTab !== "history";
+      document.getElementById("tabProfileCurrent").className = isCurrent ? "btn" : "btn btn-ghost";
+      document.getElementById("tabProfileHistory").className = !isCurrent ? "btn" : "btn btn-ghost";
+
+      const pillsEl = document.getElementById("historyMonthPills");
+      pillsEl.style.display = isCurrent ? "none" : "flex";
+
+      const months = [1, 2, 3, 4, 5, 6];
+      const monthNames = {
+        1: "ماه اول",
+        2: "ماه دوم",
+        3: "ماه سوم",
+        4: "ماه چهارم",
+        5: "ماه پنجم",
+        6: "ماه ششم"
+      };
+
+      pillsEl.innerHTML = months.map(m => `
+        <button type="button" class="month-pill ${state.selectedHistoryMonth === m ? "active" : ""}" onclick="selectHistoryMonth(${m})">
+          ${monthNames[m]}
+        </button>
+      `).join("");
+
+      const histItem = ath.monthHistory?.[state.selectedHistoryMonth] || {};
+      const activeWeight = isCurrent ? ath.weight : (histItem.weight ?? ath.weight);
+      const activeDays = isCurrent ? ath.subDays : (histItem.subDays ?? ath.subDays);
+      const activeIns = isCurrent ? ath.insurance : (histItem.insurance ?? ath.insurance);
+      const activeCycle = isCurrent ? ath.cycle : (histItem.cycle ?? ath.cycle);
+      const activeNotes = isCurrent ? ath.notes : (histItem.notes ?? ath.notes);
+
+      document.getElementById("profileContextBadge").textContent = isCurrent
+        ? `پروفایل فعلی • ${ath.name}`
+        : `تاریخچه • ${monthNames[state.selectedHistoryMonth]} • ${ath.name}`;
+
+      const avatarHtml = ath.avatar
+        ? `<img src="${ath.avatar}" alt="${ath.name}" />`
+        : `<span style="font-size:0.75rem;color:var(--muted);">پروفایل</span>`;
+
+      const isFemale = ath.gender === "خانم";
+      const cycleBoxHtml = isFemale
+        ? `<div class="wf-box"><div class="wf-title">تاریخ دوران قاعدگی و روز مانده و چندم حدودی</div><div class="wf-val">${activeCycle || "-"}</div></div>`
+        : "";
+
+      document.getElementById("profileSheetContainer").innerHTML = `
+        <div class="profile-header-row">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="avatar-circle">${avatarHtml}</div>
+            <div>
+              <div class="wf-title">اسم و فامیل شاگرد</div>
+              <div style="font-size:1.25rem;font-weight:700;color:var(--accent);">${ath.name}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">بخش ویژه ${ath.gender} • شهریه واریزی: ${Number(ath.tuitionPaid || 0).toLocaleString("fa-IR")} تومان</div>
+            </div>
+          </div>
+          <div class="wf-box" style="min-width:140px;text-align:center;">
+            <div class="wf-title">بیمه دارد یا نه</div>
+            <div class="wf-val">${activeIns || "-"}</div>
+          </div>
+        </div>
+
+        <div class="wireframe-grid">
+          <div class="wf-box">
+            <div class="wf-title">شماره تماس</div>
+            <div class="wf-val">${ath.phone || "-"}</div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-title">مدت زمان باقی‌مانده از اشتراک (عددی)</div>
+            <div class="wf-val">${Number(activeDays || 0)} روز</div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-title">تاریخ تولد و مدت زمان باقی‌مانده تا تولد</div>
+            <div class="wf-val">${ath.birthDate || "-"} (${daysUntilBirthday(ath.birthDate)})</div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-title">تاریخ ثبت اشتراک</div>
+            <div class="wf-val">${ath.startJalali || getTodayJalaliStr()}</div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-title">وزن شاگرد</div>
+            <div class="wf-val">${activeWeight} کیلوگرم</div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-title">تاریخ باقی‌مانده به صورت تقویم شمسی</div>
+            <div class="wf-val">${addDaysJalaliDisplay(activeDays)}</div>
+          </div>
+          ${cycleBoxHtml}
+        </div>
+
+        <div class="wf-box">
+          <div class="wf-title">کادر توضیحات اضافه که مربی اضافه می‌کند</div>
+          <div class="wf-notes-box" style="border:none;padding:4px 0 0;min-height:80px;">${activeNotes || "-"}</div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const coachFeeSum = state.coaches.reduce((s, c) => s + Number(c.fee || 0), 0);
+      const { sum: lastMonthTuition, count: recentCount } = getLastMonthAthletesTuition();
+      const grandTotal = lastMonthTuition + coachFeeSum;
+
+      document.getElementById("statLastMonthTuition").textContent = lastMonthTuition.toLocaleString("fa-IR");
+      document.getElementById("statTuitionCountSub").textContent = `${recentCount.toLocaleString("fa-IR")} شاگرد در ۱ ماه گذشته`;
+      document.getElementById("statGrandTotalIncome").textContent = grandTotal.toLocaleString("fa-IR");
+      document.getElementById("statCoachFeeSub").textContent = `سهم مربی‌ها: ${coachFeeSum.toLocaleString("fa-IR")} تومان`;
+      document.getElementById("statCountsSummary").textContent = `${state.coaches.length.toLocaleString("fa-IR")} مربی • ${state.athletes.length.toLocaleString("fa-IR")} شاگرد`;
+
+      document.getElementById("adminCoachTable").innerHTML = state.coaches.map(c => {
+        const days = Number(c.daysLeft || 0);
+        const locked = days <= 0;
+        return `
+          <tr>
+            <td>${c.name}</td>
+            <td>${c.gender || "آقا"}</td>
+            <td>${c.clubName || "TOHID GYM"}</td>
+            <td>فونت ${c.styleId || 1}</td>
+            <td>${c.username}</td>
+            <td>${c.password}</td>
+            <td>${days} روز</td>
+            <td>${locked ? '<span style="color:var(--danger);">تمام شده</span>' : '<span style="color:var(--accent);">فعال</span>'}</td>
+            <td>${Number(c.fee || 0).toLocaleString("fa-IR")}</td>
+            <td>
+              <button class="btn btn-ghost btn-sm" onclick="openCoachEditModal('${c.id}')">ویرایش</button>
+              <button class="btn btn-ghost btn-sm" onclick="adjustCoachDays('${c.id}', 10)">+10 روز</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCoach('${c.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const currentCoach = state.coaches.find(c => c.id === state.session?.id);
+      const coachDays = currentCoach ? Number(currentCoach.daysLeft || 0) : 0;
+      document.getElementById("coachRemainingDaysDisplay").textContent = `${coachDays} روز`;
+      document.getElementById("coachLockAlert").style.display = currentCoach && coachDays <= 0 ? "block" : "none";
+
+      const isFemaleCoach = currentCoach?.gender === "خانم";
+      const coachAthList = currentCoach
+        ? state.athletes.filter(a => a.coachId === currentCoach.id)
+        : state.athletes;
+
+      const coachRecentTuition = coachAthList
+        .filter(a => isWithinLastMonth(a.paidAt))
+        .reduce((s, a) => s + Number(a.tuitionPaid || 0), 0);
+
+      document.getElementById("coachTuitionSumDisplay").textContent = `${coachRecentTuition.toLocaleString("fa-IR")} تومان`;
+      document.getElementById("coachAthleteCountDisplay").textContent = String(coachAthList.length);
+
+      document.getElementById("coachAthleteTable").innerHTML = coachAthList.map(a => `
+        <tr>
+          <td><button type="button" class="athlete-name-link" onclick="openAthleteProfile('${a.id}')">${a.name}</button></td>
+          <td>${Number(a.tuitionPaid || 0).toLocaleString("fa-IR")}</td>
+          <td>${a.phone || "-"}</td>
+          <td>${Number(a.subDays || 0)} روز</td>
+          <td>${a.weight} kg</td>
+          <td>${a.insurance}</td>
+          ${isFemaleCoach ? `<td>${a.cycle || "-"}</td>` : ""}
+        </tr>
+      `).join("");
+
+      const currentAth = state.athletes.find(a => a.id === state.session?.id);
+      if (currentAth) {
+        const isFemaleAth = currentAth.gender === "خانم";
+        document.getElementById("athleteOwnSelfView").innerHTML = `
+          <div class="wireframe-grid">
+            <div class="wf-box"><div class="wf-title">نام و نام خانوادگی</div><div class="wf-val">${currentAth.name}</div></div>
+            <div class="wf-box"><div class="wf-title">شهریه واریزی</div><div class="wf-val">${Number(currentAth.tuitionPaid || 0).toLocaleString("fa-IR")} تومان</div></div>
+            <div class="wf-box"><div class="wf-title">شماره تماس</div><div class="wf-val">${currentAth.phone || "-"}</div></div>
+            <div class="wf-box"><div class="wf-title">مدت اشتراک باقی‌مانده</div><div class="wf-val">${Number(currentAth.subDays || 0)} روز</div></div>
+            <div class="wf-box"><div class="wf-title">تاریخ تولد و زمان تا تولد</div><div class="wf-val">${currentAth.birthDate || "-"} (${daysUntilBirthday(currentAth.birthDate)})</div></div>
+            <div class="wf-box"><div class="wf-title">وزن</div><div class="wf-val">${currentAth.weight} کیلوگرم</div></div>
+            <div class="wf-box"><div class="wf-title">بیمه ورزشی</div><div class="wf-val">${currentAth.insurance}</div></div>
+            ${isFemaleAth ? `<div class="wf-box"><div class="wf-title">وضعیت دوران قاعدگی</div><div class="wf-val">${currentAth.cycle || "-"}</div></div>` : ""}
+          </div>
+          <div class="wf-box"><div class="wf-title">توضیحات</div><div class="wf-notes-box" style="border:none;padding:4px 0 0;min-height:70px;">${currentAth.notes || "-"}</div></div>
+        `;
+      }
+    }
+
+    setLang(state.lang || "fa");
+    updateClockAndDate();
+    setInterval(updateClockAndDate, 1000);
+    chooseClubStyle(state.selectedStyle || 1);
+
+    if (state.session) {
+      openPanel();
+    } else {
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("panelScreen").style.display = "none";
+    }
+  </script>
+</body>
+</html>
